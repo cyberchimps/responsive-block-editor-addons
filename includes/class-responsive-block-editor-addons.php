@@ -1632,17 +1632,11 @@ class Responsive_Block_Editor_Addons {
 
 		$image_url = plugins_url( 'admin/images/rbea-logo.svg', __DIR__ );
 		?>
-		<div class="notice notice-warning rbea-ask-for-review-notice rbea-deprecation-notice">
-			<div class="rbea-notice-content-wrapper">
-				<div class="rbea-notice-image">
-					<img src="<?php echo esc_url( $image_url ); ?>" class="custom-logo" alt="Responsive Blocks" itemprop="logo">
-				</div>
-				<div class="rbea-notice-content">
-					<div class="rbea-notice-heading">
-						<strong><?php esc_html_e( 'Responsive Block Add-Ons is being deprecated', 'responsive-block-editor-addons' ); ?></strong>
-					</div>
-					<p class="rbea-review-request-text rbea-review-notice-text-container"><a href="https://cyberchimps.com/blog/retiring-rae-and-rb-plugins/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Learn more', 'responsive-block-editor-addons' ); ?></a></p>
-				</div>
+		<div class="notice notice-warning rbea-deprecation-notice" style="display:flex;align-items:center;gap:14px;padding:12px;">
+			<img src="<?php echo esc_url( $image_url ); ?>" alt="Responsive Blocks" width="48" height="48" style="flex:0 0 auto;">
+			<div>
+				<p style="margin:0 0 6px;"><strong><?php esc_html_e( 'Responsive Block Add-Ons is being deprecated', 'responsive-block-editor-addons' ); ?></strong></p>
+				<p style="margin:0;"><a href="https://cyberchimps.com/blog/retiring-rae-and-rb-plugins/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Learn more', 'responsive-block-editor-addons' ); ?></a></p>
 			</div>
 		</div>
 		<?php
