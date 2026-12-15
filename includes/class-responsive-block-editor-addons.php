@@ -176,7 +176,6 @@ class Responsive_Block_Editor_Addons {
 
 		// Display one-time deprecation notice.
 		add_action( 'admin_notices', array( $this, 'rbea_admin_deprecation_notice' ) );
-		add_action( 'admin_init', array( $this, 'rbea_deprecation_notice_dismiss' ) );
 
 		add_action( 'wp_ajax_responsive_block_editor_cf7_shortcode', array( $this, 'cf7_shortcode' ) );
 		add_action( 'wp_ajax_nopriv_responsive_block_editor_cf7_shortcode', array( $this, 'cf7_shortcode' ) );
@@ -1622,7 +1621,7 @@ class Responsive_Block_Editor_Addons {
 	}
 
 	/**
-	 * Display the one-time plugin deprecation notice until it is dismissed.
+	 * Display the plugin deprecation notice.
 	 *
 	 * @return void
 	 */
@@ -1631,13 +1630,9 @@ class Responsive_Block_Editor_Addons {
 			return;
 		}
 
-		$image_url   = plugins_url( 'admin/images/rbea-logo.svg', __DIR__ );
-		$dismiss_url = wp_nonce_url(
-			add_query_arg( 'responsive-block-editor-addons-deprecation-dismiss', 'true' ),
-			'rbea_deprecation_dismiss'
-		);
+		$image_url = plugins_url( 'admin/images/rbea-logo.svg', __DIR__ );
 		?>
-		<div class="notice notice-info rbea-ask-for-review-notice rbea-deprecation-notice">
+		<div class="notice notice-warning rbea-ask-for-review-notice rbea-deprecation-notice">
 			<div class="rbea-notice-content-wrapper">
 				<div class="rbea-notice-image">
 					<img src="<?php echo esc_url( $image_url ); ?>" class="custom-logo" alt="Responsive Blocks" itemprop="logo">
@@ -1647,31 +1642,11 @@ class Responsive_Block_Editor_Addons {
 						<strong><?php esc_html_e( 'Responsive Block Add-Ons is being deprecated', 'responsive-block-editor-addons' ); ?></strong>
 					</div>
 					<p class="rbea-review-request-text rbea-review-notice-text-container"><?php esc_html_e( 'Many of the blocks and features from this plugin are now available in WordPress core. We’re therefore retiring Responsive Block Add-ons.', 'responsive-block-editor-addons' ); ?></p>
-					<p class="rbea-review-request-text rbea-review-notice-text-container" style="margin-top:8px;"><?php esc_html_e( 'We recommend switching to the native WordPress blocks for future use.', 'responsive-block-editor-addons' ); ?></p>
+					<p class="rbea-review-request-text rbea-review-notice-text-container" style="margin-top:8px;"><?php esc_html_e( 'We recommend switching to the native WordPress blocks for future use.', 'responsive-block-editor-addons' ); ?> <a href="https://cyberchimps.com/blog/retiring-rae-and-rb-plugins/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Learn more', 'responsive-block-editor-addons' ); ?></a></p>
 				</div>
-			</div>
-			<div>
-				<a href="<?php echo esc_url( $dismiss_url ); ?>"><button type="button" class="rbea-ask-review-notice-dismiss"></button></a>
 			</div>
 		</div>
 		<?php
-	}
-
-	/**
-	 * Permanently dismiss the deprecation notice.
-	 *
-	 * @return void
-	 */
-	public function rbea_deprecation_notice_dismiss() {
-		if ( ! isset( $_GET['responsive-block-editor-addons-deprecation-dismiss'] ) ) {
-			return;
-		}
-		if ( ! current_user_can( 'manage_options' ) || ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'rbea_deprecation_dismiss' ) ) {
-			return;
-		}
-		update_option( 'responsive_block_editor_addons_deprecation_notice_dismissed', true );
-		wp_safe_redirect( remove_query_arg( array( 'responsive-block-editor-addons-deprecation-dismiss', '_wpnonce' ) ) );
-		exit;
 	}
 
 	/**
