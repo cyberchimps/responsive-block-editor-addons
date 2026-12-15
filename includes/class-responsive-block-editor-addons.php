@@ -1641,8 +1641,7 @@ class Responsive_Block_Editor_Addons {
 					<div class="rbea-notice-heading">
 						<strong><?php esc_html_e( 'Responsive Block Add-Ons is being deprecated', 'responsive-block-editor-addons' ); ?></strong>
 					</div>
-					<p class="rbea-review-request-text rbea-review-notice-text-container"><?php esc_html_e( 'Many of the blocks and features from this plugin are now available in WordPress core. We’re therefore retiring Responsive Block Add-ons.', 'responsive-block-editor-addons' ); ?></p>
-					<p class="rbea-review-request-text rbea-review-notice-text-container" style="margin-top:8px;"><?php esc_html_e( 'We recommend switching to the native WordPress blocks for future use.', 'responsive-block-editor-addons' ); ?> <a href="https://cyberchimps.com/blog/retiring-rae-and-rb-plugins/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Learn more', 'responsive-block-editor-addons' ); ?></a></p>
+					<p class="rbea-review-request-text rbea-review-notice-text-container"><a href="https://cyberchimps.com/blog/retiring-rae-and-rb-plugins/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Learn more', 'responsive-block-editor-addons' ); ?></a></p>
 				</div>
 			</div>
 		</div>
