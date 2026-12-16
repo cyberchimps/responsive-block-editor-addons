@@ -3,7 +3,7 @@ Contributors: Cyberchimps
 Donate Link: https://cyberchimps.com
 Tags: block, blocks, block editor, page builder, gutenberg templates
 Requires at least: 5.0
-Tested up to: 7.2
+Tested up to: 6.9
 Requires PHP: 5.6
 Stable tag: 2.3.1
 License: GPLv2 or later
