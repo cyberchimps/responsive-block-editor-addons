@@ -315,7 +315,11 @@ function get_responsive_testimonial_js( $attr, $id ) { 			// @codingStandardsIgn
     ] );
 
     $settings = json_encode($slick_options);
-    $selector =	'.responsive-testimonial-slick-carousel.responsive-block-editor-addons-block-'.$id;
+    // Escape the block ID before it is concatenated into this inline <script>.
+    // Same gap, and same fix, as get_responsive_post_js() in the post-carousel
+    // block: sanitize_html_class() keeps $id to [A-Za-z0-9_-], so it can no
+    // longer break out of the JS string literal below.
+    $selector =	'.responsive-testimonial-slick-carousel.responsive-block-editor-addons-block-'.sanitize_html_class( $id );
     $js = 'jQuery( document ).ready( function( $ ) { if( $( "' . $selector . '" ).length > 0 ){ $( "' . $selector . '" ).not(".slick-initialized").slick( '. $settings .'); } } );';
 
     return $js;
