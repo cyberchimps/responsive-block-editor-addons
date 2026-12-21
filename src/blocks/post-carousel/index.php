@@ -255,7 +255,13 @@ function get_responsive_post_js( $attr, $id ) { 			// @codingStandardsIgnoreStar
 
     $settings = json_encode($slick_options);
 
-    $selector =	'.responsive-post-slick-carousel-'.$id;
+    // Escape the block ID before it is concatenated into this inline <script>.
+    // $id comes straight from the block's 'block_id' attribute (post content),
+    // which only passes through wp_kses()'s <, > check -- not JS-safe by itself.
+    // sanitize_html_class() restricts it to [A-Za-z0-9_-], the same safe set the
+    // block already uses for this value elsewhere (e.g. the CSS class output),
+    // so a crafted ID can no longer break out of the JS string literal below.
+    $selector =	'.responsive-post-slick-carousel-'.sanitize_html_class( $id );
     $js = 'jQuery( document ).ready( function( $ ) { if( $( "' . $selector . '" ).length > 0 ){ $( "' . $selector . '" ).not(".slick-initialized").slick( '. $settings .'); } } );';
 
     return $js;
